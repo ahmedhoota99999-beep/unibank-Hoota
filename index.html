@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حوده | الخدمات المصرفية وتحويل الرصيد</title>
+  <style>
+    :root {
+      --primary: #b91c1c;
+      --primary-dark: #7f1d1d;
+      --bg: #f3f4f6;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --success: #15803d;
+
+      /* ألوان الشبكات */
+      --zain-main: #00923f;
+      --zain-dark: #005f28;
+      --zain-soft: #ecfdf3;
+
+      --sudani-main: #0066b3;
+      --sudani-dark: #003f73;
+      --sudani-soft: #eff6ff;
+
+      --mtn-main: #eab308;
+      --mtn-dark: #a16207;
+      --mtn-soft: #fefce8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #e5e7eb, #d1d5db);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 450px;
+      background: var(--card);
+      border-radius: 24px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.14);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    /* شاشة الدخول */
+    .login-screen {
+      display: block;
+    }
+
+    .login-header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      padding: 28px 20px;
+      text-align: center;
+      position: relative;
+    }
+
+    .lang-btn {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 5px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .logo-box {
+      width: 60px;
+      height: 60px;
+      margin: 0 auto 12px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: bold;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+    }
+
+    .login-header h1 {
+      font-size: 24px;
+      margin-bottom: 4px;
+    }
+
+    .login-header p {
+      font-size: 13px;
+      opacity: 0.92;
+    }
+
+    .login-body {
+      padding: 24px 20px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      background: #fff;
+    }
+
+    input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.1);
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 13px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.12s, opacity 0.2s, background 0.2s;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.99);
+    }
+
+    .hint-note {
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* واجهة التطبيق الرئيسية */
+    .dashboard-screen {
+      display: none;
+    }
+
+    .top-bar {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      padding: 20px;
+      transition: background 0.3s ease;
+    }
+
+    .top-bar-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .user-info h2 {
+      font-size: 18px;
+    }
+
+    .user-info span {
+      font-size: 12px;
+      opacity: 0.9;
+    }
+
+    .logout-btn {
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 6px 12px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .balance-card {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 16px;
+      padding: 16px;
+      backdrop-filter: blur(6px);
+    }
+
+    .balance-label {
+      font-size: 12px;
+      opacity: 0.92;
+    }
+
+    .balance-amount {
+      font-size: 26px;
+      font-weight: 800;
+      margin-top: 6px;
+      letter-spacing: 0.3px;
+    }
+
+    .dashboard-body {
+      padding: 18px 20px 22px;
+    }
+
+    .section-title {
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    /* كروت الشبكات الثلاث */
+    .carriers-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .carrier-card {
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      background: #fafafa;
+      position: relative;
+    }
+
+    .carrier-badge {
+      width: 44px;
+      height: 44px;
+      margin: 0 auto 8px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 12px;
+      color: #fff;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+    }
+
+    .badge-zain {
+      background: linear-gradient(135deg, #16a34a, var(--zain-dark));
+    }
+
+    .badge-sudani {
+      background: linear-gradient(135deg, #0284c7, var(--sudani-dark));
+    }
+
+    .badge-mtn {
+      background: linear-gradient(135deg, #facc15, var(--mtn-dark));
+      color: #111827;
+    }
+
+    .carrier-name {
+      font-size: 13px;
+      font-weight: 800;
+      display: block;
+    }
+
+    .carrier-tag {
+      font-size: 10px;
+      color: var(--muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .carrier-card.active.zain {
+      border-color: var(--zain-main);
+      background: var(--zain-soft);
+      transform: translateY(-2px);
+    }
+
+    .carrier-card.active.sudani {
+      border-color: var(--sudani-main);
+      background: var(--sudani-soft);
+      transform: translateY(-2px);
+    }
+
+    .carrier-card.active.mtn {
+      border-color: #ca8a04;
+      background: var(--mtn-soft);
+      transform: translateY(-2px);
+    }
+
+    /* صندوق التحويل المخصص لكل شركة */
+    .transfer-box {
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 18px;
+      background: #fafafa;
+      transition: all 0.25s ease;
+    }
+
+    .transfer-box.theme-zain {
+      background: var(--zain-soft);
+      border-color: rgba(0, 146, 63, 0.35);
+    }
+
+    .transfer-box.theme-sudani {
+      background: var(--sudani-soft);
+      border-color: rgba(0, 102, 179, 0.35);
+    }
+
+    .transfer-box.theme-mtn {
+      background: var(--mtn-soft);
+      border-color: rgba(202, 138, 4, 0.45);
+    }
+
+    .selected-carrier-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      color: #fff;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .banner-zain {
+      background: linear-gradient(135deg, var(--zain-main), var(--zain-dark));
+    }
+
+    .banner-sudani {
+      background: linear-gradient(135deg, var(--sudani-main), var(--sudani-dark));
+    }
+
+    .banner-mtn {
+      background: linear-gradient(135deg, #facc15, #ca8a04);
+      color: #111827;
+    }
+
+    .quick-amounts {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .chip-btn {
+      padding: 7px 4px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .chip-btn:hover {
+      background: #f3f4f6;
+    }
+
+    .status-msg {
+      margin-top: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      min-height: 20px;
+    }
+
+    /* سجل العمليات */
+    .tx-list {
+      list-style: none;
+      max-height: 180px;
+      overflow-y: auto;
+    }
+
+    .tx-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .tx-item:last-child {
+      border-bottom: none;
+    }
+
+    .tx-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .tx-amount-neg {
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    .tx-amount-pos {
+      color: var(--success);
+      font-weight: 800;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- شاشة تسجيل الدخول -->
+    <section id="loginScreen" class="login-screen">
+      <div class="login-header">
+        <button type="button" id="langToggle" class="lang-btn">English</button>
+        <div class="logo-box">💳</div>
+        <h1 id="appTitle">حوده</h1>
+        <p id="appSubtitle">الخدمات المصرفية وتحويل الرصيد</p>
+      </div>
+
+      <div class="login-body">
+        <form id="loginForm">
+          <div class="form-group">
+            <label id="lblAccount" for="accountNumber">رقم الحساب</label>
+            <input
+              type="text"
+              id="accountNumber"
+              placeholder="مثال: 1001"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label id="lblPassword" for="passwordInput">كلمة المرور</label>
+            <input
+              type="password"
+              id="passwordInput"
+              placeholder="أدخل أي كلمة مرور"
+              required
+            />
+          </div>
+
+          <button type="submit" id="btnLogin" class="btn-primary">دخول</button>
+          <p id="hintText" class="hint-note">
+            وضع العرض المباشر مفعّل: أي رقم حساب وأي كلمة مرور تفتح الواجهة فوراً.
+          </p>
+        </form>
+      </div>
+    </section>
+
+    <!-- واجهة التطبيق الرئيسية -->
+    <section id="dashboardScreen" class="dashboard-screen">
+      <div id="topBar" class="top-bar">
+        <div class="top-bar-row">
+          <div class="user-info">
+            <h2 id="welcomeUser">مرحباً بك في حوده</h2>
+            <span id="activeAccLabel">رقم الحساب: -</span>
+          </div>
+          <button type="button" id="btnLogout" class="logout-btn">خروج</button>
+        </div>
+
+        <div class="balance-card">
+          <div class="balance-label" id="lblBalance">الرصيد المتاح</div>
+          <div class="balance-amount" id="balanceDisplay">250,000.00 SDG</div>
+        </div>
+      </div>
+
+      <div class="dashboard-body">
+        <div class="section-title" id="lblSelectCarrier">اختر شركة الاتصال لتحويل الرصيد</div>
+
+        <!-- كروت الشركات الثلاث -->
+        <div class="carriers-grid">
+          <div class="carrier-card zain active" data-carrier="zain">
+            <div class="carrier-badge badge-zain">Zain</div>
+            <span class="carrier-name" id="nameZain">زين</span>
+            <span class="carrier-tag">091 / 096</span>
+          </div>
+
+          <div class="carrier-card sudani" data-carrier="sudani">
+            <div class="carrier-badge badge-sudani">Sudani</div>
+            <span class="carrier-name" id="nameSudani">سوداني</span>
+            <span class="carrier-tag">012 / 011</span>
+          </div>
+
+          <div class="carrier-card mtn" data-carrier="mtn">
+            <div class="carrier-badge badge-mtn">MTN</div>
+            <span class="carrier-name" id="nameMtn">إم تي إن</span>
+            <span class="carrier-tag">092 / 099</span>
+          </div>
+        </div>
+
+        <!-- واجهة التحويل النشطة -->
+        <div id="transferBox" class="transfer-box theme-zain">
+          <div id="carrierBanner" class="selected-carrier-banner banner-zain">
+            <span id="bannerTitle">تحويل رصيد — زين (Zain)</span>
+            <span id="bannerCode">خدمة فورية</span>
+          </div>
+
+          <div class="form-group">
+            <label id="lblPhone" for="phoneInput">رقم الهاتف المستلم</label>
+            <input
+              type="tel"
+              id="phoneInput"
+              placeholder="مثال: 0912345678"
+            />
+          </div>
+
+          <div class="form-group">
+            <label id="lblAmount" for="amountInput">قيمة الرصيد</label>
+            <input
+              type="number"
+              id="amountInput"
+              placeholder="أدخل المبلغ"
+              min="1"
+            />
+          </div>
+
+          <div class="quick-amounts">
+            <button type="button" class="chip-btn" data-val="1000">1,000</button>
+            <button type="button" class="chip-btn" data-val="2500">2,500</button>
+            <button type="button" class="chip-btn" data-val="5000">5,000</button>
+            <button type="button" class="chip-btn" data-val="10000">10,000</button>
+          </div>
+
+          <button type="button" id="btnSendCredit" class="btn-primary">
+            إرسال الرصيد الآن
+          </button>
+
+          <div id="statusMsg" class="status-msg"></div>
+        </div>
+
+        <!-- سجل العمليات -->
+        <div class="section-title" id="lblHistory">سجل التحويلات</div>
+        <ul id="txList" class="tx-list">
+          <li class="tx-item">
+            <div>
+              <div>رصيد افتتاحي للحساب</div>
+              <div class="tx-sub">اليوم</div>
+            </div>
+            <span class="tx-amount-pos">+250,000.00</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const loginScreen = document.getElementById("loginScreen");
+    const dashboardScreen = document.getElementById("dashboardScreen");
+    const loginForm = document.getElementById("loginForm");
+    const accountInput = document.getElementById("accountNumber");
+    const passwordInput = document.getElementById("passwordInput");
+    const activeAccLabel = document.getElementById("activeAccLabel");
+    const welcomeUser = document.getElementById("welcomeUser");
+    const balanceDisplay = document.getElementById("balanceDisplay");
+    const btnLogout = document.getElementById("btnLogout");
+    const langToggle = document.getElementById("langToggle");
+
+    const topBar = document.getElementById("topBar");
+    const transferBox = document.getElementById("transferBox");
+    const carrierBanner = document.getElementById("carrierBanner");
+    const bannerTitle = document.getElementById("bannerTitle");
+    const bannerCode = document.getElementById("bannerCode");
+    const phoneInput = document.getElementById("phoneInput");
+    const amountInput = document.getElementById("amountInput");
+    const btnSendCredit = document.getElementById("btnSendCredit");
+    const statusMsg = document.getElementById("statusMsg");
+    const txList = document.getElementById("txList");
+    const carrierCards = document.querySelectorAll(".carrier-card");
+    const chipBtns = document.querySelectorAll(".chip-btn");
+
+    let balance = 250000;
+    let selectedCarrier = "zain";
+    let isEnglish = false;
+
+    const carrierMeta = {
+      zain: {
+        arName: "زين",
+        enName: "Zain",
+        placeholder: "مثال: 0912345678",
+        grad: "linear-gradient(135deg, #00923f, #005f28)",
+        btnBg: "#00923f",
+        btnText: "#ffffff"
+      },
+      sudani: {
+        arName: "سوداني",
+        enName: "Sudani",
+        placeholder: "مثال: 0123456789",
+        grad: "linear-gradient(135deg, #0066b3, #003f73)",
+        btnBg: "#0066b3",
+        btnText: "#ffffff"
+      },
+      mtn: {
+        arName: "إم تي إن",
+        enName: "MTN",
+        placeholder: "مثال: 0923456789",
+        grad: "linear-gradient(135deg, #eab308, #a16207)",
+        btnBg: "#eab308",
+        btnText: "#111827"
+      }
+    };
+
+    function applyCarrierTheme() {
+      const meta = carrierMeta[selectedCarrier];
+
+      carrierCards.forEach((card) => {
+        card.classList.toggle("active", card.dataset.carrier === selectedCarrier);
+      });
+
+      transferBox.className = `transfer-box theme-${selectedCarrier}`;
+      carrierBanner.className = `selected-carrier-banner banner-${selectedCarrier}`;
+      topBar.style.background = meta.grad;
+
+      bannerTitle.textContent = isEnglish
+        ? `Credit Transfer — ${meta.enName}`
+        : `تحويل رصيد — ${meta.arName} (${meta.enName})`;
+
+      bannerCode.textContent = isEnglish ? "Instant" : "خدمة فورية";
+      phoneInput.placeholder = meta.placeholder;
+
+      btnSendCredit.style.background = meta.btnBg;
+      btnSendCredit.style.color = meta.btnText;
+      statusMsg.textContent = "";
+    }
+
+    // دخول مباشر مهما كانت البيانات
+    loginForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const acc = accountInput.value.trim() || "1001";
+      activeAccLabel.textContent = isEnglish
+        ? `Account No: ${acc}`
+        : `رقم الحساب: ${acc}`;
+      welcomeUser.textContent = isEnglish
+        ? `Welcome to Hoda`
+        : `مرحباً بك في حوده`;
+      loginScreen.style.display = "none";
+      dashboardScreen.style.display = "block";
+      applyCarrierTheme();
+    });
+
+    // تسجيل الخروج
+    btnLogout.addEventListener("click", function () {
+      dashboardScreen.style.display = "none";
+      loginScreen.style.display = "block";
+      passwordInput.value = "";
+    });
+
+    // اختيار الشركة
+    carrierCards.forEach((card) => {
+      card.addEventListener("click", function () {
+        selectedCarrier = this.dataset.carrier;
+        applyCarrierTheme();
+      });
+    });
+
+    // أزرار المبالغ السريعة
+    chipBtns.forEach((btn) => {
+      btn.addEventListener("click", function () {
+        amountInput.value = this.dataset.val;
+      });
+    });
+
+    // إرسال الرصيد
+    btnSendCredit.addEventListener("click", function () {
+      const phone = phoneInput.value.trim() || "0910000000";
+      const amount = parseFloat(amountInput.value);
+      const meta = carrierMeta[selectedCarrier];
+
+      if (!amount || amount <= 0) {
+        statusMsg.style.color = "#b91c1c";
+        statusMsg.textContent = isEnglish
+          ? "Please enter a valid amount."
+          : "يرجى إدخال قيمة رصيد صحيحة.";
+        return;
+      }
+
+      if (amount > balance) {
+        statusMsg.style.color = "#b91c1c";
+        statusMsg.textContent = isEnglish
+          ? "Insufficient balance."
+          : "الرصيد غير كافٍ.";
+        return;
+      }
+
+      balance -= amount;
+      balanceDisplay.textContent = `${balance.toLocaleString("en-US", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      })} SDG`;
+
+      const li = document.createElement("li");
+      li.className = "tx-item";
+      li.innerHTML = `
+        <div>
+          <div>${isEnglish ? meta.enName : meta.arName} • ${phone}</div>
+          <div class="tx-sub">${isEnglish ? "Credit Transfer" : "تحويل رصيد"} — ${isEnglish ? "Now" : "الآن"}</div>
+        </div>
+        <span class="tx-amount-neg">-${amount.toLocaleString("en-US", {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        })}</span>
+      `;
+      txList.prepend(li);
+
+      statusMsg.style.color = "#15803d";
+      statusMsg.textContent = isEnglish
+        ? `Sent ${amount.toLocaleString()} SDG credit to ${phone} (${meta.enName}).`
+        : `تم إرسال رصيد ${amount.toLocaleString()} إلى ${phone} (${meta.arName}).`;
+
+      phoneInput.value = "";
+      amountInput.value = "";
+    });
+
+    // تبديل اللغة
+    langToggle.addEventListener("click", function () {
+      isEnglish = !isEnglish;
+      document.documentElement.lang = isEnglish ? "en" : "ar";
+      document.documentElement.dir = isEnglish ? "ltr" : "rtl";
+
+      langToggle.textContent = isEnglish ? "العربية" : "English";
+      document.getElementById("appTitle").textContent = isEnglish ? "Hoda" : "حوده";
+      document.getElementById("appSubtitle").textContent = isEnglish
+        ? "Banking & Airtime Transfer"
+        : "الخدمات المصرفية وتحويل الرصيد";
+      document.getElementById("lblAccount").textContent = isEnglish
+        ? "Account Number"
+        : "رقم الحساب";
+      document.getElementById("lblPassword").textContent = isEnglish
+        ? "Password"
+        : "كلمة المرور";
+      document.getElementById("btnLogin").textContent = isEnglish ? "Login" : "دخول";
+      document.getElementById("hintText").textContent = isEnglish
+        ? "Live preview mode active: any account number and password opens the screen."
+        : "وضع العرض المباشر مفعّل: أي رقم حساب وأي كلمة مرور تفتح الواجهة فوراً.";
+      document.getElementById("lblBalance").textContent = isEnglish
+        ? "Available Balance"
+        : "الرصيد المتاح";
+      document.getElementById("lblSelectCarrier").textContent = isEnglish
+        ? "Select Mobile Network"
+        : "اختر شركة الاتصال لتحويل الرصيد";
+      document.getElementById("nameZain").textContent = isEnglish ? "Zain" : "زين";
+      document.getElementById("nameSudani").textContent = isEnglish ? "Sudani" : "سوداني";
+      document.getElementById("nameMtn").textContent = isEnglish ? "MTN" : "إم تي إن";
+      document.getElementById("lblPhone").textContent = isEnglish
+        ? "Recipient Phone Number"
+        : "رقم الهاتف المستلم";
+      document.getElementById("lblAmount").textContent = isEnglish
+        ? "Credit Amount"
+        : "قيمة الرصيد";
+      btnSendCredit.textContent = isEnglish ? "Send Credit Now" : "إرسال الرصيد الآن";
+      document.getElementById("lblHistory").textContent = isEnglish
+        ? "Transfer History"
+        : "سجل التحويلات";
+      btnLogout.textContent = isEnglish ? "Logout" : "خروج";
+
+      const acc = accountInput.value.trim() || "1001";
+      activeAccLabel.textContent = isEnglish ? `Account No: ${acc}` : `رقم الحساب: ${acc}`;
+      welcomeUser.textContent = isEnglish ? "Welcome to Hoda" : "مرحباً بك في حوده";
+      applyCarrierTheme();
+    });
+  </script>
+</body>
+</html>
