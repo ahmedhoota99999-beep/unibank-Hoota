@@ -3,17 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>حوده | الخدمات المصرفية وتحويل الرصيد</title>
+  <title>حووتة | منظومة التفاعل الكلاسيكي المستقبلي الشاملة</title>
   <style>
     :root {
-      --primary: #b91c1c;
-      --primary-dark: #7f1d1d;
-      --bg: #f3f4f6;
-      --card: #ffffff;
-      --text: #111827;
-      --muted: #6b7280;
-      --border: #e5e7eb;
-      --success: #15803d;
+      --primary: #991b1b;
+      --primary-dark: #450a0a;
+      --accent: #b45309;
+      --bg-classic: #e7e2d8;
+      --panel-bg: #fbf9f5;
+      --panel-alt: #f2eee4;
+      --text: #1c1917;
+      --muted: #57534e;
+      --border: #c8c0b2;
+      --success: #166534;
 
       /* ألوان الشبكات */
       --zain-main: #00923f;
@@ -36,44 +38,173 @@
       font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
     }
 
+    @keyframes pulseDot {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+      50% {
+        transform: scale(1.38);
+        opacity: 0.6;
+      }
+    }
+
+    @keyframes panelReveal {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes scanlineShift {
+      0% {
+        background-position: 0% 50%;
+      }
+      50% {
+        background-position: 100% 50%;
+      }
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-3px);
+      }
+    }
+
     body {
-      background: radial-gradient(circle at top, #e5e7eb, #d1d5db);
+      background:
+        radial-gradient(circle at 12% 15%, rgba(180, 83, 9, 0.15), transparent 45%),
+        radial-gradient(circle at 88% 85%, rgba(153, 27, 27, 0.15), transparent 45%),
+        repeating-linear-gradient(
+          0deg,
+          rgba(28, 25, 23, 0.025) 0px,
+          rgba(28, 25, 23, 0.025) 1px,
+          transparent 1px,
+          transparent 4px
+        ),
+        var(--bg-classic);
       color: var(--text);
       min-height: 100vh;
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 16px;
+      padding: 14px;
     }
 
     .app-container {
       width: 100%;
-      max-width: 450px;
-      background: var(--card);
-      border-radius: 24px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.14);
+      max-width: 520px;
+      background: var(--panel-bg);
+      border-radius: 22px;
+      box-shadow:
+        0 22px 48px rgba(28, 25, 23, 0.22),
+        0 0 0 2px var(--border),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.75);
       overflow: hidden;
-      border: 1px solid var(--border);
+      position: relative;
+      animation: panelReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* شريط التفاعل الكلاسيكي المستقبلي العلوي */
+    .hci-status-bar {
+      background: #1c1917;
+      color: #f5f5f4;
+      padding: 8px 14px;
+      font-size: 11px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .hci-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+    }
+
+    .hci-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 8px #22c55e;
+      animation: pulseDot 1.8s infinite ease-in-out;
+    }
+
+    .hci-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sound-toggle-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #f5f5f4;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .sound-toggle-btn:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .hci-telemetry {
+      background: var(--panel-alt);
+      border-bottom: 1px solid var(--border);
+      padding: 6px 14px;
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hci-signal {
+      font-weight: 800;
+      color: var(--text);
     }
 
     /* شاشة الدخول */
     .login-screen {
       display: block;
+      animation: panelReveal 0.35s ease;
     }
 
     .login-header {
-      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark), #290606);
+      background-size: 200% 200%;
+      animation: scanlineShift 8s ease infinite;
       color: #fff;
       padding: 28px 20px;
       text-align: center;
       position: relative;
+      border-bottom: 2px solid var(--accent);
     }
 
     .lang-btn {
       position: absolute;
       top: 14px;
       left: 14px;
-      background: rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.16);
       color: #fff;
       border: 1px solid rgba(255, 255, 255, 0.35);
       padding: 5px 12px;
@@ -81,20 +212,28 @@
       cursor: pointer;
       font-size: 12px;
       font-weight: bold;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .lang-btn:hover {
+      background: rgba(255, 255, 255, 0.28);
+      transform: translateY(-1px);
     }
 
     .logo-box {
-      width: 60px;
-      height: 60px;
+      width: 64px;
+      height: 64px;
       margin: 0 auto 12px;
       border-radius: 18px;
-      background: rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.32);
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 28px;
       font-weight: bold;
-      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+      animation: floatSlow 3.5s ease-in-out infinite;
     }
 
     .login-header h1 {
@@ -108,52 +247,60 @@
     }
 
     .login-body {
-      padding: 24px 20px;
+      padding: 22px 20px;
     }
 
     .form-group {
-      margin-bottom: 14px;
+      margin-bottom: 11px;
     }
 
     label {
       display: block;
-      font-size: 13px;
-      font-weight: 700;
-      margin-bottom: 6px;
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 5px;
       color: var(--text);
     }
 
-    input {
+    input, select {
       width: 100%;
-      padding: 12px 14px;
-      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
       border-radius: 12px;
-      font-size: 15px;
+      font-size: 14px;
       outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
-      background: #fff;
+      transition: border-color 0.22s ease, box-shadow 0.22s ease;
+      background: #ffffff;
+      color: var(--text);
     }
 
-    input:focus {
+    input:focus, select:focus {
       border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.1);
+      box-shadow: 0 0 0 3px rgba(153, 27, 27, 0.14);
     }
 
     .btn-primary {
       width: 100%;
-      padding: 13px;
-      background: var(--primary);
+      padding: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
       color: #fff;
       border: none;
       border-radius: 12px;
-      font-size: 15px;
+      font-size: 14px;
       font-weight: bold;
       cursor: pointer;
-      transition: transform 0.12s, opacity 0.2s, background 0.2s;
+      box-shadow: 0 6px 16px rgba(153, 27, 27, 0.22);
+      transition: transform 0.16s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 20px rgba(153, 27, 27, 0.28);
     }
 
     .btn-primary:active {
-      transform: scale(0.99);
+      transform: scale(0.98);
     }
 
     .hint-note {
@@ -166,20 +313,22 @@
     /* واجهة التطبيق الرئيسية */
     .dashboard-screen {
       display: none;
+      animation: panelReveal 0.35s ease;
     }
 
     .top-bar {
       background: linear-gradient(135deg, var(--primary), var(--primary-dark));
       color: #fff;
-      padding: 20px;
-      transition: background 0.3s ease;
+      padding: 18px 20px;
+      border-bottom: 2px solid var(--accent);
+      transition: background 0.35s ease;
     }
 
     .top-bar-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .user-info h2 {
@@ -188,26 +337,42 @@
 
     .user-info span {
       font-size: 12px;
-      opacity: 0.9;
+      opacity: 0.92;
     }
 
-    .logout-btn {
-      background: rgba(255, 255, 255, 0.2);
+    .top-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .mini-btn {
+      background: rgba(255, 255, 255, 0.16);
       color: #fff;
       border: 1px solid rgba(255, 255, 255, 0.35);
-      padding: 6px 12px;
+      padding: 6px 11px;
       border-radius: 9px;
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
+      transition: transform 0.16s ease, background 0.2s ease;
+    }
+
+    .mini-btn:hover {
+      background: rgba(255, 255, 255, 0.26);
+      transform: translateY(-1px);
     }
 
     .balance-card {
-      background: rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.14);
       border: 1px solid rgba(255, 255, 255, 0.28);
       border-radius: 16px;
-      padding: 16px;
+      padding: 14px 15px;
       backdrop-filter: blur(6px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
     }
 
     .balance-label {
@@ -216,81 +381,183 @@
     }
 
     .balance-amount {
-      font-size: 26px;
+      font-size: 23px;
       font-weight: 800;
-      margin-top: 6px;
+      margin-top: 3px;
       letter-spacing: 0.3px;
+      transition: transform 0.2s ease;
+    }
+
+    .deposit-btn {
+      background: #ffffff;
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+      transition: transform 0.16s ease, box-shadow 0.2s ease;
+    }
+
+    .deposit-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+    }
+
+    .deposit-btn:active {
+      transform: scale(0.97);
     }
 
     .dashboard-body {
-      padding: 18px 20px 22px;
+      padding: 15px 16px 20px;
     }
 
-    .section-title {
-      font-size: 14px;
+    /* تبويبات الخدمات الرئيسية (5 أقسام شاملة) */
+    .service-tabs {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+      background: var(--panel-alt);
+      border: 1px solid var(--border);
+      padding: 5px;
+      border-radius: 14px;
+    }
+
+    .tab-btn {
+      padding: 8px 4px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      font-size: 11px;
       font-weight: 800;
-      margin-bottom: 10px;
+      color: var(--muted);
+      cursor: pointer;
+      line-height: 1.25;
+      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .tab-btn:hover {
       color: var(--text);
     }
 
-    /* كروت الشبكات الثلاث */
-    .carriers-grid {
+    .tab-btn.active {
+      background: #ffffff;
+      color: var(--text);
+      box-shadow: 0 4px 12px rgba(28, 25, 23, 0.1);
+      transform: translateY(-1px);
+    }
+
+    .service-panel {
+      display: none;
+    }
+
+    .service-panel.active {
+      display: block;
+      animation: panelReveal 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .section-title {
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 9px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .section-title::before {
+      content: "";
+      width: 4px;
+      height: 14px;
+      border-radius: 2px;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    /* شبكات الاختيار */
+    .carriers-grid, .games-grid, .social-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 16px;
+      gap: 8px;
+      margin-bottom: 13px;
     }
 
-    .carrier-card {
-      border: 2px solid var(--border);
-      border-radius: 16px;
-      padding: 12px 8px;
+    .wallets-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 13px;
+    }
+
+    .choice-card {
+      border: 1.5px solid var(--border);
+      border-radius: 15px;
+      padding: 10px 6px;
       text-align: center;
       cursor: pointer;
-      transition: all 0.2s ease;
-      background: #fafafa;
-      position: relative;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+      background: #ffffff;
     }
 
-    .carrier-badge {
-      width: 44px;
-      height: 44px;
-      margin: 0 auto 8px;
-      border-radius: 14px;
+    .choice-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 16px rgba(28, 25, 23, 0.08);
+    }
+
+    .choice-badge {
+      width: 38px;
+      height: 38px;
+      margin: 0 auto 6px;
+      border-radius: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 900;
-      font-size: 12px;
+      font-size: 10px;
       color: #fff;
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.14);
+      transition: transform 0.22s ease;
     }
 
-    .badge-zain {
-      background: linear-gradient(135deg, #16a34a, var(--zain-dark));
+    .choice-card:hover .choice-badge {
+      transform: scale(1.06);
     }
 
-    .badge-sudani {
-      background: linear-gradient(135deg, #0284c7, var(--sudani-dark));
-    }
-
-    .badge-mtn {
-      background: linear-gradient(135deg, #facc15, var(--mtn-dark));
-      color: #111827;
-    }
-
-    .carrier-name {
-      font-size: 13px;
+    .choice-name {
+      font-size: 11px;
       font-weight: 800;
       display: block;
     }
 
-    .carrier-tag {
-      font-size: 10px;
+    .choice-tag {
+      font-size: 9.5px;
       color: var(--muted);
       display: block;
       margin-top: 2px;
     }
+
+    /* ألوان الشارات */
+    .badge-zain { background: linear-gradient(135deg, #16a34a, var(--zain-dark)); }
+    .badge-sudani { background: linear-gradient(135deg, #0284c7, var(--sudani-dark)); }
+    .badge-mtn { background: linear-gradient(135deg, #facc15, var(--mtn-dark)); color: #111827; }
+
+    .badge-wallet-1 { background: linear-gradient(135deg, #dc2626, #7f1d1d); }
+    .badge-wallet-2 { background: linear-gradient(135deg, #059669, #064e3b); }
+    .badge-wallet-3 { background: linear-gradient(135deg, #2563eb, #1e3a8a); }
+    .badge-wallet-4 { background: linear-gradient(135deg, #d97706, #78350f); }
+
+    .badge-ff { background: linear-gradient(135deg, #ea580c, #9a3412); }
+    .badge-fc { background: linear-gradient(135deg, #0d9488, #115e59); }
+    .badge-pubg { background: linear-gradient(135deg, #4f46e5, #312e81); }
+
+    .badge-tt { background: linear-gradient(135deg, #111827, #374151); }
+    .badge-yt { background: linear-gradient(135deg, #dc2626, #991b1b); }
+    .badge-ig { background: linear-gradient(135deg, #db2777, #9333ea); }
 
     .carrier-card.active.zain {
       border-color: var(--zain-main);
@@ -310,99 +577,114 @@
       transform: translateY(-2px);
     }
 
-    /* صندوق التحويل المخصص لكل شركة */
+    .choice-card.selected-item {
+      border-color: var(--primary);
+      background: #fef2f2;
+      transform: translateY(-2px);
+      box-shadow: 0 7px 16px rgba(153, 27, 27, 0.12);
+    }
+
+    /* صندوق العمليات */
     .transfer-box {
       border: 1.5px solid var(--border);
       border-radius: 18px;
-      padding: 16px;
-      margin-bottom: 18px;
-      background: #fafafa;
+      padding: 14px;
+      margin-bottom: 14px;
+      background: var(--panel-alt);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
       transition: all 0.25s ease;
     }
 
     .transfer-box.theme-zain {
       background: var(--zain-soft);
-      border-color: rgba(0, 146, 63, 0.35);
+      border-color: rgba(0, 146, 63, 0.38);
     }
 
     .transfer-box.theme-sudani {
       background: var(--sudani-soft);
-      border-color: rgba(0, 102, 179, 0.35);
+      border-color: rgba(0, 102, 179, 0.38);
     }
 
     .transfer-box.theme-mtn {
       background: var(--mtn-soft);
-      border-color: rgba(202, 138, 4, 0.45);
+      border-color: rgba(202, 138, 4, 0.48);
     }
 
     .selected-carrier-banner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 10px 12px;
+      padding: 9px 12px;
       border-radius: 12px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       color: #fff;
       font-weight: 700;
-      font-size: 13px;
+      font-size: 12.5px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.1);
+      transition: background 0.25s ease;
     }
 
-    .banner-zain {
-      background: linear-gradient(135deg, var(--zain-main), var(--zain-dark));
-    }
-
-    .banner-sudani {
-      background: linear-gradient(135deg, var(--sudani-main), var(--sudani-dark));
-    }
-
-    .banner-mtn {
-      background: linear-gradient(135deg, #facc15, #ca8a04);
-      color: #111827;
-    }
+    .banner-zain { background: linear-gradient(135deg, var(--zain-main), var(--zain-dark)); }
+    .banner-sudani { background: linear-gradient(135deg, var(--sudani-main), var(--sudani-dark)); }
+    .banner-mtn { background: linear-gradient(135deg, #facc15, #ca8a04); color: #111827; }
 
     .quick-amounts {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 6px;
-      margin-bottom: 12px;
+      margin-bottom: 11px;
     }
 
     .chip-btn {
       padding: 7px 4px;
       border-radius: 9px;
       border: 1px solid var(--border);
-      background: #fff;
+      background: #ffffff;
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
       color: var(--text);
+      transition: transform 0.14s ease, background 0.18s ease, border-color 0.18s ease;
     }
 
     .chip-btn:hover {
-      background: #f3f4f6;
+      background: #fafaf9;
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .chip-btn:active {
+      transform: scale(0.96);
     }
 
     .status-msg {
       margin-top: 10px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       min-height: 20px;
+      animation: panelReveal 0.25s ease;
     }
 
     /* سجل العمليات */
     .tx-list {
       list-style: none;
-      max-height: 180px;
+      max-height: 165px;
       overflow-y: auto;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0 12px;
     }
 
     .tx-item {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 10px 0;
+      padding: 9px 0;
       border-bottom: 1px solid var(--border);
-      font-size: 13px;
+      font-size: 12.5px;
+      animation: panelReveal 0.3s ease;
     }
 
     .tx-item:last-child {
@@ -410,7 +692,7 @@
     }
 
     .tx-sub {
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--muted);
       margin-top: 2px;
     }
@@ -428,40 +710,47 @@
 </head>
 <body>
   <div class="app-container">
+    <!-- شريط التفاعل الكلاسيكي المستقبلي -->
+    <div class="hci-status-bar">
+      <span class="hci-live">
+        <span class="hci-dot"></span>
+        <span id="hciModeLabel">HOOTA HCI • CLASSIC-FUTURE OS</span>
+      </span>
+      <div class="hci-right">
+        <button type="button" id="soundToggleBtn" class="sound-toggle-btn">SFX: ON</button>
+        <span id="hciClock">LIVE</span>
+      </div>
+    </div>
+
+    <div class="hci-telemetry">
+      <span id="hciFeedbackText">واجهة تفاعل جاهزة — اختر الخدمة المطلوبة</span>
+      <span class="hci-signal" id="hciLatency">LATENCY: 12ms</span>
+    </div>
+
     <!-- شاشة تسجيل الدخول -->
     <section id="loginScreen" class="login-screen">
       <div class="login-header">
         <button type="button" id="langToggle" class="lang-btn">English</button>
         <div class="logo-box">💳</div>
-        <h1 id="appTitle">حوده</h1>
-        <p id="appSubtitle">الخدمات المصرفية وتحويل الرصيد</p>
+        <h1 id="appTitle">حووتة</h1>
+        <p id="appSubtitle">المنظومة المتكاملة للاتصال، البنوك، المحافظ، الألعاب والسوشال ميديا</p>
       </div>
 
       <div class="login-body">
         <form id="loginForm">
           <div class="form-group">
-            <label id="lblAccount" for="accountNumber">رقم الحساب</label>
-            <input
-              type="text"
-              id="accountNumber"
-              placeholder="مثال: 1001"
-              required
-            />
+            <label id="lblAccount" for="accountNumber">رقم الحساب / المعرف</label>
+            <input type="text" id="accountNumber" placeholder="مثال: 1001" required />
           </div>
 
           <div class="form-group">
             <label id="lblPassword" for="passwordInput">كلمة المرور</label>
-            <input
-              type="password"
-              id="passwordInput"
-              placeholder="أدخل أي كلمة مرور"
-              required
-            />
+            <input type="password" id="passwordInput" placeholder="أدخل أي كلمة مرور" required />
           </div>
 
-          <button type="submit" id="btnLogin" class="btn-primary">دخول</button>
+          <button type="submit" id="btnLogin" class="btn-primary">دخول إلى المنظومة</button>
           <p id="hintText" class="hint-note">
-            وضع العرض المباشر مفعّل: أي رقم حساب وأي كلمة مرور تفتح الواجهة فوراً.
+            وضع التفاعل المباشر مفعّل: أي رقم حساب وأي كلمة مرور تفتح المنظومة فوراً.
           </p>
         </form>
       </div>
@@ -472,89 +761,340 @@
       <div id="topBar" class="top-bar">
         <div class="top-bar-row">
           <div class="user-info">
-            <h2 id="welcomeUser">مرحباً بك في حوده</h2>
+            <h2 id="welcomeUser">مرحباً بك في حووتة</h2>
             <span id="activeAccLabel">رقم الحساب: -</span>
           </div>
-          <button type="button" id="btnLogout" class="logout-btn">خروج</button>
+          <div class="top-actions">
+            <button type="button" id="btnLogout" class="mini-btn">خروج</button>
+          </div>
         </div>
 
         <div class="balance-card">
-          <div class="balance-label" id="lblBalance">الرصيد المتاح</div>
-          <div class="balance-amount" id="balanceDisplay">250,000.00 SDG</div>
+          <div>
+            <div class="balance-label" id="lblBalance">الرصيد المتاح</div>
+            <div class="balance-amount" id="balanceDisplay">250,000.00 SDG</div>
+          </div>
+          <button type="button" id="btnQuickDeposit" class="deposit-btn">+ إيداع 50,000</button>
         </div>
       </div>
 
       <div class="dashboard-body">
-        <div class="section-title" id="lblSelectCarrier">اختر شركة الاتصال لتحويل الرصيد</div>
+        <!-- تبويبات الخدمات الخمس -->
+        <div class="service-tabs">
+          <button type="button" class="tab-btn active" data-tab="airtimeTab" id="tabAirtimeBtn">اتصال وباقات</button>
+          <button type="button" class="tab-btn" data-tab="bankTab" id="tabBankBtn">تحويل بنكي</button>
+          <button type="button" class="tab-btn" data-tab="walletsTab" id="tabWalletsBtn">المحافظ</button>
+          <button type="button" class="tab-btn" data-tab="gamesTab" id="tabGamesBtn">الألعاب</button>
+          <button type="button" class="tab-btn" data-tab="socialTab" id="tabSocialBtn">سوشال ميديا</button>
+        </div>
 
-        <!-- كروت الشركات الثلاث -->
-        <div class="carriers-grid">
-          <div class="carrier-card zain active" data-carrier="zain">
-            <div class="carrier-badge badge-zain">Zain</div>
-            <span class="carrier-name" id="nameZain">زين</span>
-            <span class="carrier-tag">091 / 096</span>
+        <!-- 1. قسم الاتصال والباقات -->
+        <div id="airtimeTab" class="service-panel active">
+          <div class="section-title" id="lblSelectCarrier">اختر شركة الاتصال وخدمة الرصيد أو الباقات</div>
+
+          <div class="carriers-grid">
+            <div class="choice-card carrier-card zain active" data-carrier="zain">
+              <div class="choice-badge badge-zain">Zain</div>
+              <span class="choice-name" id="nameZain">زين</span>
+              <span class="choice-tag">091 / 096</span>
+            </div>
+
+            <div class="choice-card carrier-card sudani" data-carrier="sudani">
+              <div class="choice-badge badge-sudani">Sudani</div>
+              <span class="choice-name" id="nameSudani">سوداني</span>
+              <span class="choice-tag">012 / 011</span>
+            </div>
+
+            <div class="choice-card carrier-card mtn" data-carrier="mtn">
+              <div class="choice-badge badge-mtn">MTN</div>
+              <span class="choice-name" id="nameMtn">إم تي إن</span>
+              <span class="choice-tag">092 / 099</span>
+            </div>
           </div>
 
-          <div class="carrier-card sudani" data-carrier="sudani">
-            <div class="carrier-badge badge-sudani">Sudani</div>
-            <span class="carrier-name" id="nameSudani">سوداني</span>
-            <span class="carrier-tag">012 / 011</span>
-          </div>
+          <div id="transferBox" class="transfer-box theme-zain">
+            <div id="carrierBanner" class="selected-carrier-banner banner-zain">
+              <span id="bannerTitle">اتصال وباقات — زين (Zain)</span>
+              <span id="bannerCode">خدمة فورية</span>
+            </div>
 
-          <div class="carrier-card mtn" data-carrier="mtn">
-            <div class="carrier-badge badge-mtn">MTN</div>
-            <span class="carrier-name" id="nameMtn">إم تي إن</span>
-            <span class="carrier-tag">092 / 099</span>
+            <div class="form-group">
+              <label id="lblPhone" for="phoneInput">رقم الهاتف المستلم</label>
+              <input type="tel" id="phoneInput" placeholder="مثال: 0912345678" />
+            </div>
+
+            <div class="form-group">
+              <label id="lblPackageType" for="packageSelect">نوع الخدمة / الباقة</label>
+              <select id="packageSelect">
+                <option value="رصيد عادي (Airtime)">رصيد عادي (Airtime)</option>
+                <option value="باقة إنترنت يومية">باقة إنترنت يومية</option>
+                <option value="باقة إنترنت أسبوعية">باقة إنترنت أسبوعية</option>
+                <option value="باقة إنترنت شهرية">باقة إنترنت شهرية</option>
+                <option value="باقة مكالمات ورسائل">باقة مكالمات ورسائل</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label id="lblAmount" for="amountInput">قيمة الرصيد / الباقة</label>
+              <input type="number" id="amountInput" placeholder="أدخل المبلغ" min="1" />
+            </div>
+
+            <div class="quick-amounts">
+              <button type="button" class="chip-btn" data-target="amountInput" data-val="1000">1,000</button>
+              <button type="button" class="chip-btn" data-target="amountInput" data-val="2500">2,500</button>
+              <button type="button" class="chip-btn" data-target="amountInput" data-val="5000">5,000</button>
+              <button type="button" class="chip-btn" data-target="amountInput" data-val="10000">10,000</button>
+            </div>
+
+            <button type="button" id="btnSendCredit" class="btn-primary">تنفيذ خدمة الاتصال الآن</button>
+            <div id="statusMsg" class="status-msg"></div>
           </div>
         </div>
 
-        <!-- واجهة التحويل النشطة -->
-        <div id="transferBox" class="transfer-box theme-zain">
-          <div id="carrierBanner" class="selected-carrier-banner banner-zain">
-            <span id="bannerTitle">تحويل رصيد — زين (Zain)</span>
-            <span id="bannerCode">خدمة فورية</span>
+        <!-- 2. قسم التحويل البنكي الشامل -->
+        <div id="bankTab" class="service-panel">
+          <div class="transfer-box">
+            <div class="selected-carrier-banner">
+              <span id="bankBannerTitle">منظومة التحويلات البنكية الشاملة</span>
+              <span id="bankBannerTag">محلي • داخلي • دولي</span>
+            </div>
+
+            <div class="form-group">
+              <label id="lblTransferType" for="bankTransferType">نوع التحويل البنكي</label>
+              <select id="bankTransferType">
+                <option value="تحويل بين البنوك (Interbank)">تحويل بين البنوك (Interbank)</option>
+                <option value="تحويل داخلي مباشر (Internal)">تحويل داخلي مباشر (Internal)</option>
+                <option value="تحويل دولي / SWIFT">تحويل دولي / SWIFT</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label id="lblBankSelect" for="bankSelect">اختر البنك المستلم</label>
+              <select id="bankSelect">
+                <option value="بنك الخرطوم (Bank of Khartoum)">بنك الخرطوم (Bank of Khartoum)</option>
+                <option value="بنك فيصل الإسلامي">بنك فيصل الإسلامي</option>
+                <option value="بنك أم درمان الوطني">بنك أم درمان الوطني</option>
+                <option value="بنك النيل">بنك النيل</option>
+                <option value="بنك البركة السوداني">بنك البركة السوداني</option>
+                <option value="بنك الخليج / بنك إقليمي">بنك الخليج / بنك إقليمي</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label id="lblRecipientName" for="bankRecipientName">اسم المستفيد</label>
+              <input type="text" id="bankRecipientName" placeholder="مثال: أحمد حووتة" />
+            </div>
+
+            <div class="form-group">
+              <label id="lblBankAcc" for="bankAccountInput">رقم الحساب البنكي / IBAN / SWIFT</label>
+              <input type="text" id="bankAccountInput" placeholder="أدخل رقم الحساب أو IBAN" />
+            </div>
+
+            <div class="form-group">
+              <label id="lblBankAmount" for="bankAmountInput">مبلغ التحويل</label>
+              <input type="number" id="bankAmountInput" placeholder="أدخل المبلغ" min="1" />
+            </div>
+
+            <div class="quick-amounts">
+              <button type="button" class="chip-btn" data-target="bankAmountInput" data-val="5000">5,000</button>
+              <button type="button" class="chip-btn" data-target="bankAmountInput" data-val="15000">15,000</button>
+              <button type="button" class="chip-btn" data-target="bankAmountInput" data-val="25000">25,000</button>
+              <button type="button" class="chip-btn" data-target="bankAmountInput" data-val="50000">50,000</button>
+            </div>
+
+            <button type="button" id="btnSendBank" class="btn-primary">إرسال التحويل البنكي</button>
+            <div id="bankStatusMsg" class="status-msg"></div>
+          </div>
+        </div>
+
+        <!-- 3. قسم شحن جميع المحافظ الإلكترونية -->
+        <div id="walletsTab" class="service-panel">
+          <div class="section-title" id="lblSelectWallet">اختر المحفظة الإلكترونية لشحن الرصيد</div>
+
+          <div class="wallets-grid">
+            <div class="choice-card wallet-card selected-item" data-wallet="بنكك (Bankak)">
+              <div class="choice-badge badge-wallet-1">BNK</div>
+              <span class="choice-name">بنكك</span>
+              <span class="choice-tag">Bankak</span>
+            </div>
+
+            <div class="choice-card wallet-card" data-wallet="فوري (Fawry)">
+              <div class="choice-badge badge-wallet-2">FWR</div>
+              <span class="choice-name">فوري</span>
+              <span class="choice-tag">Fawry</span>
+            </div>
+
+            <div class="choice-card wallet-card" data-wallet="أوكاش (Okash)">
+              <div class="choice-badge badge-wallet-3">OKS</div>
+              <span class="choice-name">أوكاش</span>
+              <span class="choice-tag">Okash</span>
+            </div>
+
+            <div class="choice-card wallet-card" data-wallet="سوداني كاش / زين كاش">
+              <div class="choice-badge badge-wallet-4">WLT</div>
+              <span class="choice-name">محفظة رقمية</span>
+              <span class="choice-tag">Cash / Pay</span>
+            </div>
           </div>
 
-          <div class="form-group">
-            <label id="lblPhone" for="phoneInput">رقم الهاتف المستلم</label>
-            <input
-              type="tel"
-              id="phoneInput"
-              placeholder="مثال: 0912345678"
-            />
+          <div class="transfer-box">
+            <div class="selected-carrier-banner">
+              <span id="walletBannerTitle">شحن محفظة — بنكك (Bankak)</span>
+              <span id="walletBannerTag">محافظ إلكترونية</span>
+            </div>
+
+            <div class="form-group">
+              <label id="lblWalletId" for="walletAccountInput">رقم المحفظة أو رقم الهاتف المرتبط</label>
+              <input type="text" id="walletAccountInput" placeholder="مثال: 0912345678 أو رقم المحفظة" />
+            </div>
+
+            <div class="form-group">
+              <label id="lblWalletRegion" for="walletRegionSelect">المحافظة / المنطقة</label>
+              <select id="walletRegionSelect">
+                <option value="الخرطوم / أم درمان / بحري">الخرطوم / أم درمان / بحري</option>
+                <option value="النيل الأبيض (الدويم / كوستي)">النيل الأبيض (الدويم / كوستي)</option>
+                <option value="الجزيرة (ود مدني)">الجزيرة (ود مدني)</option>
+                <option value="البحر الأحمر / كسلا / القضارف">البحر الأحمر / كسلا / القضارف</option>
+                <option value="الشمالية / نهر النيل">الشمالية / نهر النيل</option>
+                <option value="كردفان / دارفور / جميع المحافظات">كردفان / دارفور / جميع المحافظات</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label id="lblWalletAmount" for="walletAmountInput">قيمة الشحن</label>
+              <input type="number" id="walletAmountInput" placeholder="أدخل المبلغ" min="1" />
+            </div>
+
+            <div class="quick-amounts">
+              <button type="button" class="chip-btn" data-target="walletAmountInput" data-val="2000">2,000</button>
+              <button type="button" class="chip-btn" data-target="walletAmountInput" data-val="5000">5,000</button>
+              <button type="button" class="chip-btn" data-target="walletAmountInput" data-val="10000">10,000</button>
+              <button type="button" class="chip-btn" data-target="walletAmountInput" data-val="25000">25,000</button>
+            </div>
+
+            <button type="button" id="btnTopupWallet" class="btn-primary">شحن المحفظة الآن</button>
+            <div id="walletStatusMsg" class="status-msg"></div>
+          </div>
+        </div>
+
+        <!-- 4. قسم شحن الألعاب والبطاقات -->
+        <div id="gamesTab" class="service-panel">
+          <div class="section-title" id="lblSelectGame">اختر اللعبة لشحن الجواهر أو النقاط أو الشدات</div>
+
+          <div class="games-grid">
+            <div class="choice-card game-card selected-item" data-game="Free Fire" data-currency="جواهر (Diamonds)">
+              <div class="choice-badge badge-ff">FF</div>
+              <span class="choice-name">Free Fire</span>
+              <span class="choice-tag">Diamonds</span>
+            </div>
+
+            <div class="choice-card game-card" data-game="EA FC Mobile" data-currency="نقاط FC (FC Points)">
+              <div class="choice-badge badge-fc">FC</div>
+              <span class="choice-name">FC Mobile</span>
+              <span class="choice-tag">FC Points</span>
+            </div>
+
+            <div class="choice-card game-card" data-game="PUBG Mobile" data-currency="شدات (UC) وبطاقات">
+              <div class="choice-badge badge-pubg">UC</div>
+              <span class="choice-name">PUBG & Cards</span>
+              <span class="choice-tag">UC / Store</span>
+            </div>
           </div>
 
-          <div class="form-group">
-            <label id="lblAmount" for="amountInput">قيمة الرصيد</label>
-            <input
-              type="number"
-              id="amountInput"
-              placeholder="أدخل المبلغ"
-              min="1"
-            />
+          <div class="transfer-box">
+            <div class="selected-carrier-banner">
+              <span id="gameBannerTitle">شحن لعبة — Free Fire</span>
+              <span id="gameBannerTag">جواهر (Diamonds)</span>
+            </div>
+
+            <div class="form-group">
+              <label id="lblPlayerId" for="playerIdInput">معرف اللاعب (Player ID / UID)</label>
+              <input type="text" id="playerIdInput" placeholder="مثال: 1234567890" />
+            </div>
+
+            <div class="form-group">
+              <label id="lblGamePack" for="gamePackSelect">اختر الباقة أو المبلغ</label>
+              <select id="gamePackSelect">
+                <option value="2000">باقة صغيرة — 2,000 SDG</option>
+                <option value="5000">باقة متوسطة — 5,000 SDG</option>
+                <option value="12000">باقة كبيرة — 12,000 SDG</option>
+                <option value="25000">باقة احترافية — 25,000 SDG</option>
+              </select>
+            </div>
+
+            <button type="button" id="btnTopupGame" class="btn-primary">شحن اللعبة الآن</button>
+            <div id="gameStatusMsg" class="status-msg"></div>
+          </div>
+        </div>
+
+        <!-- 5. قسم خدمات السوشال ميديا -->
+        <div id="socialTab" class="service-panel">
+          <div class="section-title" id="lblSelectSocial">اختر منصة السوشال ميديا للخدمات والعملات</div>
+
+          <div class="social-grid">
+            <div class="choice-card social-card selected-item" data-platform="TikTok" data-unit="عملات (Coins)">
+              <div class="choice-badge badge-tt">TT</div>
+              <span class="choice-name">TikTok</span>
+              <span class="choice-tag">Coins & Boost</span>
+            </div>
+
+            <div class="choice-card social-card" data-platform="YouTube" data-unit="دعم القناة والخدمات">
+              <div class="choice-badge badge-yt">YT</div>
+              <span class="choice-name">YouTube</span>
+              <span class="choice-tag">Channel Services</span>
+            </div>
+
+            <div class="choice-card social-card" data-platform="Instagram / Meta" data-unit="ترويج وخدمات الحساب">
+              <div class="choice-badge badge-ig">IG</div>
+              <span class="choice-name">Instagram / FB</span>
+              <span class="choice-tag">Social Services</span>
+            </div>
           </div>
 
-          <div class="quick-amounts">
-            <button type="button" class="chip-btn" data-val="1000">1,000</button>
-            <button type="button" class="chip-btn" data-val="2500">2,500</button>
-            <button type="button" class="chip-btn" data-val="5000">5,000</button>
-            <button type="button" class="chip-btn" data-val="10000">10,000</button>
+          <div class="transfer-box">
+            <div class="selected-carrier-banner">
+              <span id="socialBannerTitle">خدمات السوشال ميديا — TikTok</span>
+              <span id="socialBannerTag">عملات (Coins)</span>
+            </div>
+
+            <div class="form-group">
+              <label id="lblSocialHandle" for="socialHandleInput">اسم المستخدم (@username) أو رابط الحساب</label>
+              <input type="text" id="socialHandleInput" placeholder="مثال: @hoota_official" />
+            </div>
+
+            <div class="form-group">
+              <label id="lblSocialService" for="socialServiceSelect">نوع الخدمة المطلوبة</label>
+              <select id="socialServiceSelect">
+                <option value="شحن عملات / رصيد المنصة">شحن عملات / رصيد المنصة</option>
+                <option value="تعزيز وصول ومشاهدات">تعزيز وصول ومشاهدات</option>
+                <option value="باقة تفاعل ومتابعة">باقة تفاعل ومتابعة</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label id="lblSocialAmount" for="socialAmountInput">قيمة الطلب</label>
+              <input type="number" id="socialAmountInput" placeholder="أدخل المبلغ" min="1" />
+            </div>
+
+            <div class="quick-amounts">
+              <button type="button" class="chip-btn" data-target="socialAmountInput" data-val="2000">2,000</button>
+              <button type="button" class="chip-btn" data-target="socialAmountInput" data-val="5000">5,000</button>
+              <button type="button" class="chip-btn" data-target="socialAmountInput" data-val="10000">10,000</button>
+              <button type="button" class="chip-btn" data-target="socialAmountInput" data-val="20000">20,000</button>
+            </div>
+
+            <button type="button" id="btnOrderSocial" class="btn-primary">تنفيذ خدمة السوشال ميديا</button>
+            <div id="socialStatusMsg" class="status-msg"></div>
           </div>
-
-          <button type="button" id="btnSendCredit" class="btn-primary">
-            إرسال الرصيد الآن
-          </button>
-
-          <div id="statusMsg" class="status-msg"></div>
         </div>
 
         <!-- سجل العمليات -->
-        <div class="section-title" id="lblHistory">سجل التحويلات</div>
+        <div class="section-title" id="lblHistory">سجل العمليات الموحد</div>
         <ul id="txList" class="tx-list">
           <li class="tx-item">
             <div>
               <div>رصيد افتتاحي للحساب</div>
-              <div class="tx-sub">اليوم</div>
+              <div class="tx-sub">اليوم • منظومة حووتة</div>
             </div>
             <span class="tx-amount-pos">+250,000.00</span>
           </li>
@@ -572,8 +1112,13 @@
     const activeAccLabel = document.getElementById("activeAccLabel");
     const welcomeUser = document.getElementById("welcomeUser");
     const balanceDisplay = document.getElementById("balanceDisplay");
+    const btnQuickDeposit = document.getElementById("btnQuickDeposit");
     const btnLogout = document.getElementById("btnLogout");
     const langToggle = document.getElementById("langToggle");
+    const soundToggleBtn = document.getElementById("soundToggleBtn");
+    const hciClock = document.getElementById("hciClock");
+    const hciFeedbackText = document.getElementById("hciFeedbackText");
+    const hciLatency = document.getElementById("hciLatency");
 
     const topBar = document.getElementById("topBar");
     const transferBox = document.getElementById("transferBox");
@@ -581,16 +1126,61 @@
     const bannerTitle = document.getElementById("bannerTitle");
     const bannerCode = document.getElementById("bannerCode");
     const phoneInput = document.getElementById("phoneInput");
+    const packageSelect = document.getElementById("packageSelect");
     const amountInput = document.getElementById("amountInput");
     const btnSendCredit = document.getElementById("btnSendCredit");
     const statusMsg = document.getElementById("statusMsg");
+
+    const bankTransferType = document.getElementById("bankTransferType");
+    const bankSelect = document.getElementById("bankSelect");
+    const bankRecipientName = document.getElementById("bankRecipientName");
+    const bankAccountInput = document.getElementById("bankAccountInput");
+    const bankAmountInput = document.getElementById("bankAmountInput");
+    const btnSendBank = document.getElementById("btnSendBank");
+    const bankStatusMsg = document.getElementById("bankStatusMsg");
+
+    const walletAccountInput = document.getElementById("walletAccountInput");
+    const walletRegionSelect = document.getElementById("walletRegionSelect");
+    const walletAmountInput = document.getElementById("walletAmountInput");
+    const btnTopupWallet = document.getElementById("btnTopupWallet");
+    const walletStatusMsg = document.getElementById("walletStatusMsg");
+    const walletBannerTitle = document.getElementById("walletBannerTitle");
+    const walletBannerTag = document.getElementById("walletBannerTag");
+
+    const playerIdInput = document.getElementById("playerIdInput");
+    const gamePackSelect = document.getElementById("gamePackSelect");
+    const btnTopupGame = document.getElementById("btnTopupGame");
+    const gameStatusMsg = document.getElementById("gameStatusMsg");
+    const gameBannerTitle = document.getElementById("gameBannerTitle");
+    const gameBannerTag = document.getElementById("gameBannerTag");
+
+    const socialHandleInput = document.getElementById("socialHandleInput");
+    const socialServiceSelect = document.getElementById("socialServiceSelect");
+    const socialAmountInput = document.getElementById("socialAmountInput");
+    const btnOrderSocial = document.getElementById("btnOrderSocial");
+    const socialStatusMsg = document.getElementById("socialStatusMsg");
+    const socialBannerTitle = document.getElementById("socialBannerTitle");
+    const socialBannerTag = document.getElementById("socialBannerTag");
+
     const txList = document.getElementById("txList");
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const servicePanels = document.querySelectorAll(".service-panel");
     const carrierCards = document.querySelectorAll(".carrier-card");
+    const walletCards = document.querySelectorAll(".wallet-card");
+    const gameCards = document.querySelectorAll(".game-card");
+    const socialCards = document.querySelectorAll(".social-card");
     const chipBtns = document.querySelectorAll(".chip-btn");
 
     let balance = 250000;
     let selectedCarrier = "zain";
+    let selectedWallet = "بنكك (Bankak)";
+    let selectedGame = "Free Fire";
+    let selectedGameCurrency = "جواهر (Diamonds)";
+    let selectedPlatform = "TikTok";
+    let selectedPlatformUnit = "عملات (Coins)";
+    let activeTab = "airtimeTab";
     let isEnglish = false;
+    let soundEnabled = true;
 
     const carrierMeta = {
       zain: {
@@ -619,6 +1209,81 @@
       }
     };
 
+    function playHciTone(freq = 640, duration = 0.06) {
+      if (!soundEnabled) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.035, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + duration);
+      } catch (_) {}
+    }
+
+    function pushHciFeedback(arText, enText) {
+      const ms = Math.floor(Math.random() * 14) + 8;
+      hciLatency.textContent = `LATENCY: ${ms}ms`;
+      hciFeedbackText.textContent = isEnglish ? enText : arText;
+    }
+
+    function updateHciClock() {
+      const now = new Date();
+      hciClock.textContent = now.toLocaleTimeString([], {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+      });
+    }
+    updateHciClock();
+    setInterval(updateHciClock, 1000);
+
+    soundToggleBtn.addEventListener("click", function () {
+      soundEnabled = !soundEnabled;
+      soundToggleBtn.textContent = soundEnabled ? "SFX: ON" : "SFX: OFF";
+      pushHciFeedback(
+        soundEnabled ? "تم تفعيل مؤثرات التفاعل الصوتي" : "تم كتم مؤثرات التفاعل الصوتي",
+        soundEnabled ? "HCI sound feedback enabled" : "HCI sound feedback muted"
+      );
+    });
+
+    function formatMoney(num) {
+      return num.toLocaleString("en-US", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    function updateBalanceDisplay() {
+      balanceDisplay.textContent = `${formatMoney(balance)} SDG`;
+      balanceDisplay.style.transform = "scale(1.05)";
+      setTimeout(() => {
+        balanceDisplay.style.transform = "scale(1)";
+      }, 200);
+    }
+
+    function addTransaction(title, subtitle, amount, isPositive) {
+      const li = document.createElement("li");
+      li.className = "tx-item";
+      li.innerHTML = `
+        <div>
+          <div>${title}</div>
+          <div class="tx-sub">${subtitle}</div>
+        </div>
+        <span class="${isPositive ? "tx-amount-pos" : "tx-amount-neg"}">
+          ${isPositive ? "+" : "-"}${formatMoney(amount)}
+        </span>
+      `;
+      txList.prepend(li);
+    }
+
     function applyCarrierTheme() {
       const meta = carrierMeta[selectedCarrier];
 
@@ -631,8 +1296,8 @@
       topBar.style.background = meta.grad;
 
       bannerTitle.textContent = isEnglish
-        ? `Credit Transfer — ${meta.enName}`
-        : `تحويل رصيد — ${meta.arName} (${meta.enName})`;
+        ? `Carrier & Bundles — ${meta.enName}`
+        : `اتصال وباقات — ${meta.arName} (${meta.enName})`;
 
       bannerCode.textContent = isEnglish ? "Instant" : "خدمة فورية";
       phoneInput.placeholder = meta.placeholder;
@@ -642,141 +1307,329 @@
       statusMsg.textContent = "";
     }
 
-    // دخول مباشر مهما كانت البيانات
+    function deductBalance(amount, statusEl, successText, txTitle, txSub) {
+      if (!amount || amount <= 0) {
+        playHciTone(260, 0.11);
+        statusEl.style.color = "#b91c1c";
+        statusEl.textContent = isEnglish
+          ? "Please enter a valid amount."
+          : "يرجى إدخال مبلغ صحيح.";
+        pushHciFeedback("تنبيه: يرجى إدخال مبلغ صحيح", "Alert: valid amount required");
+        return false;
+      }
+
+      if (amount > balance) {
+        playHciTone(220, 0.12);
+        statusEl.style.color = "#b91c1c";
+        statusEl.textContent = isEnglish
+          ? "Insufficient balance."
+          : "الرصيد غير كافٍ.";
+        pushHciFeedback("تنبيه: الرصيد غير كافٍ لإتمام العملية", "Alert: insufficient balance");
+        return false;
+      }
+
+      playHciTone(820, 0.08);
+      balance -= amount;
+      updateBalanceDisplay();
+      addTransaction(txTitle, txSub, amount, false);
+      statusEl.style.color = "#15803d";
+      statusEl.textContent = successText;
+      pushHciFeedback("تم تنفيذ العملية وتحديث السجل لحظياً", "Transaction completed & logged");
+      return true;
+    }
+
+    // دخول مباشر
     loginForm.addEventListener("submit", function (e) {
       e.preventDefault();
+      playHciTone(740, 0.08);
       const acc = accountInput.value.trim() || "1001";
       activeAccLabel.textContent = isEnglish
         ? `Account No: ${acc}`
         : `رقم الحساب: ${acc}`;
       welcomeUser.textContent = isEnglish
-        ? `Welcome to Hoda`
-        : `مرحباً بك في حوده`;
+        ? `Welcome to Hoota`
+        : `مرحباً بك في حووتة`;
       loginScreen.style.display = "none";
       dashboardScreen.style.display = "block";
       applyCarrierTheme();
+      pushHciFeedback("مرحباً بك في منظومة حووتة التفاعلية", "Welcome to Hoota Interactive OS");
+    });
+
+    // إيداع سريع
+    btnQuickDeposit.addEventListener("click", function () {
+      playHciTone(880, 0.08);
+      const depositAmt = 50000;
+      balance += depositAmt;
+      updateBalanceDisplay();
+      addTransaction(
+        isEnglish ? "Instant Deposit" : "إيداع فوري في الحساب",
+        isEnglish ? "Hoota System — Now" : "منظومة حووتة — الآن",
+        depositAmt,
+        true
+      );
+      pushHciFeedback("تم إيداع 50,000 SDG بنجاح", "Deposited 50,000 SDG successfully");
     });
 
     // تسجيل الخروج
     btnLogout.addEventListener("click", function () {
+      playHciTone(480, 0.07);
       dashboardScreen.style.display = "none";
       loginScreen.style.display = "block";
       passwordInput.value = "";
+      pushHciFeedback("تم تسجيل الخروج من الجلسة", "Session closed");
     });
 
-    // اختيار الشركة
+    // التبديل بين التبويبات الخمس
+    tabBtns.forEach((btn) => {
+      btn.addEventListener("click", function () {
+        playHciTone(620, 0.05);
+        activeTab = this.dataset.tab;
+        tabBtns.forEach((b) => b.classList.remove("active"));
+        this.classList.add("active");
+
+        servicePanels.forEach((panel) => {
+          panel.classList.toggle("active", panel.id === activeTab);
+        });
+        pushHciFeedback(`تم الانتقال إلى قسم: ${this.textContent.trim()}`, `Switched to ${this.textContent.trim()}`);
+      });
+    });
+
+    // اختيار شركة الاتصال
     carrierCards.forEach((card) => {
       card.addEventListener("click", function () {
+        playHciTone(680, 0.05);
         selectedCarrier = this.dataset.carrier;
         applyCarrierTheme();
+        pushHciFeedback(`تم تحديد الشبكة: ${carrierMeta[selectedCarrier].arName}`, `Selected carrier: ${carrierMeta[selectedCarrier].enName}`);
+      });
+    });
+
+    // اختيار المحفظة الإلكترونية
+    walletCards.forEach((card) => {
+      card.addEventListener("click", function () {
+        playHciTone(680, 0.05);
+        walletCards.forEach((c) => c.classList.remove("selected-item"));
+        this.classList.add("selected-item");
+        selectedWallet = this.dataset.wallet;
+        walletBannerTitle.textContent = isEnglish
+          ? `Wallet Top-Up — ${selectedWallet}`
+          : `شحن محفظة — ${selectedWallet}`;
+        walletStatusMsg.textContent = "";
+        pushHciFeedback(`تم تحديد المحفظة: ${selectedWallet}`, `Selected wallet: ${selectedWallet}`);
+      });
+    });
+
+    // اختيار اللعبة
+    gameCards.forEach((card) => {
+      card.addEventListener("click", function () {
+        playHciTone(680, 0.05);
+        gameCards.forEach((c) => c.classList.remove("selected-item"));
+        this.classList.add("selected-item");
+        selectedGame = this.dataset.game;
+        selectedGameCurrency = this.dataset.currency;
+        gameBannerTitle.textContent = isEnglish
+          ? `Game Top-Up — ${selectedGame}`
+          : `شحن لعبة — ${selectedGame}`;
+        gameBannerTag.textContent = selectedGameCurrency;
+        gameStatusMsg.textContent = "";
+        pushHciFeedback(`تم تحديد اللعبة: ${selectedGame}`, `Selected game: ${selectedGame}`);
+      });
+    });
+
+    // اختيار منصة السوشال ميديا
+    socialCards.forEach((card) => {
+      card.addEventListener("click", function () {
+        playHciTone(680, 0.05);
+        socialCards.forEach((c) => c.classList.remove("selected-item"));
+        this.classList.add("selected-item");
+        selectedPlatform = this.dataset.platform;
+        selectedPlatformUnit = this.dataset.unit;
+        socialBannerTitle.textContent = isEnglish
+          ? `Social Media — ${selectedPlatform}`
+          : `خدمات السوشال ميديا — ${selectedPlatform}`;
+        socialBannerTag.textContent = selectedPlatformUnit;
+        socialStatusMsg.textContent = "";
+        pushHciFeedback(`تم تحديد المنصة: ${selectedPlatform}`, `Selected platform: ${selectedPlatform}`);
       });
     });
 
     // أزرار المبالغ السريعة
     chipBtns.forEach((btn) => {
       btn.addEventListener("click", function () {
-        amountInput.value = this.dataset.val;
+        playHciTone(580, 0.04);
+        const targetEl = document.getElementById(this.dataset.target);
+        if (targetEl) targetEl.value = this.dataset.val;
+        pushHciFeedback(`تم إدخال المبلغ السريع: ${Number(this.dataset.val).toLocaleString()}`, `Quick amount set: ${Number(this.dataset.val).toLocaleString()}`);
       });
     });
 
-    // إرسال الرصيد
+    // تنفيذ خدمة الاتصال والباقات
     btnSendCredit.addEventListener("click", function () {
       const phone = phoneInput.value.trim() || "0910000000";
+      const pkg = packageSelect.value;
       const amount = parseFloat(amountInput.value);
       const meta = carrierMeta[selectedCarrier];
 
-      if (!amount || amount <= 0) {
-        statusMsg.style.color = "#b91c1c";
-        statusMsg.textContent = isEnglish
-          ? "Please enter a valid amount."
-          : "يرجى إدخال قيمة رصيد صحيحة.";
-        return;
+      const ok = deductBalance(
+        amount,
+        statusMsg,
+        isEnglish
+          ? `Processed ${amount.toLocaleString()} SDG (${pkg}) for ${phone} (${meta.enName}).`
+          : `تم تنفيذ ${amount.toLocaleString()} SDG (${pkg}) للرقم ${phone} (${meta.arName}).`,
+        `${isEnglish ? meta.enName : meta.arName} • ${phone}`,
+        `${pkg} — ${isEnglish ? "Now" : "الآن"}`
+      );
+
+      if (ok) {
+        phoneInput.value = "";
+        amountInput.value = "";
       }
+    });
 
-      if (amount > balance) {
-        statusMsg.style.color = "#b91c1c";
-        statusMsg.textContent = isEnglish
-          ? "Insufficient balance."
-          : "الرصيد غير كافٍ.";
-        return;
+    // تنفيذ التحويل البنكي
+    btnSendBank.addEventListener("click", function () {
+      const tType = bankTransferType.value;
+      const bank = bankSelect.value;
+      const recipient = bankRecipientName.value.trim() || (isEnglish ? "Account Holder" : "صاحب الحساب");
+      const bankAcc = bankAccountInput.value.trim() || "000123456";
+      const amount = parseFloat(bankAmountInput.value);
+
+      const ok = deductBalance(
+        amount,
+        bankStatusMsg,
+        isEnglish
+          ? `Transferred ${amount.toLocaleString()} SDG [${tType}] to ${recipient} (${bankAcc}) via ${bank}.`
+          : `تم تحويل ${amount.toLocaleString()} SDG [${tType}] إلى ${recipient} (${bankAcc}) عبر ${bank}.`,
+        `${bank} • ${recipient}`,
+        `${tType} (${bankAcc}) — ${isEnglish ? "Now" : "الآن"}`
+      );
+
+      if (ok) {
+        bankRecipientName.value = "";
+        bankAccountInput.value = "";
+        bankAmountInput.value = "";
       }
+    });
 
-      balance -= amount;
-      balanceDisplay.textContent = `${balance.toLocaleString("en-US", {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2
-      })} SDG`;
+    // تنفيذ شحن المحافظ الإلكترونية
+    btnTopupWallet.addEventListener("click", function () {
+      const wAcc = walletAccountInput.value.trim() || "0912223334";
+      const region = walletRegionSelect.value;
+      const amount = parseFloat(walletAmountInput.value);
 
-      const li = document.createElement("li");
-      li.className = "tx-item";
-      li.innerHTML = `
-        <div>
-          <div>${isEnglish ? meta.enName : meta.arName} • ${phone}</div>
-          <div class="tx-sub">${isEnglish ? "Credit Transfer" : "تحويل رصيد"} — ${isEnglish ? "Now" : "الآن"}</div>
-        </div>
-        <span class="tx-amount-neg">-${amount.toLocaleString("en-US", {
-          minimumFractionDigits: 2,
-          maximumFractionDigits: 2
-        })}</span>
-      `;
-      txList.prepend(li);
+      const ok = deductBalance(
+        amount,
+        walletStatusMsg,
+        isEnglish
+          ? `Charged ${amount.toLocaleString()} SDG to ${selectedWallet} (${wAcc}) — ${region}.`
+          : `تم شحن ${amount.toLocaleString()} SDG إلى محفظة ${selectedWallet} (${wAcc}) — ${region}.`,
+        `${selectedWallet} • ${wAcc}`,
+        `${region} — ${isEnglish ? "Now" : "الآن"}`
+      );
 
-      statusMsg.style.color = "#15803d";
-      statusMsg.textContent = isEnglish
-        ? `Sent ${amount.toLocaleString()} SDG credit to ${phone} (${meta.enName}).`
-        : `تم إرسال رصيد ${amount.toLocaleString()} إلى ${phone} (${meta.arName}).`;
+      if (ok) {
+        walletAccountInput.value = "";
+        walletAmountInput.value = "";
+      }
+    });
 
-      phoneInput.value = "";
-      amountInput.value = "";
+    // تنفيذ شحن الألعاب
+    btnTopupGame.addEventListener("click", function () {
+      const playerId = playerIdInput.value.trim() || "555000111";
+      const amount = parseFloat(gamePackSelect.value);
+
+      const ok = deductBalance(
+        amount,
+        gameStatusMsg,
+        isEnglish
+          ? `Topped up ${selectedGame} for ID ${playerId} (${amount.toLocaleString()} SDG).`
+          : `تم شحن لعبة ${selectedGame} للمعرف ${playerId} بقيمة ${amount.toLocaleString()} SDG.`,
+        `${selectedGame} • ID: ${playerId}`,
+        `${selectedGameCurrency} — ${isEnglish ? "Now" : "الآن"}`
+      );
+
+      if (ok) {
+        playerIdInput.value = "";
+      }
+    });
+
+    // تنفيذ خدمات السوشال ميديا
+    btnOrderSocial.addEventListener("click", function () {
+      const handle = socialHandleInput.value.trim() || "@hoota_user";
+      const sType = socialServiceSelect.value;
+      const amount = parseFloat(socialAmountInput.value);
+
+      const ok = deductBalance(
+        amount,
+        socialStatusMsg,
+        isEnglish
+          ? `Ordered ${sType} on ${selectedPlatform} for ${handle} (${amount.toLocaleString()} SDG).`
+          : `تم تنفيذ خدمة (${sType}) على ${selectedPlatform} للحساب ${handle} بقيمة ${amount.toLocaleString()} SDG.`,
+        `${selectedPlatform} • ${handle}`,
+        `${sType} — ${isEnglish ? "Now" : "الآن"}`
+      );
+
+      if (ok) {
+        socialHandleInput.value = "";
+        socialAmountInput.value = "";
+      }
     });
 
     // تبديل اللغة
     langToggle.addEventListener("click", function () {
+      playHciTone(660, 0.05);
       isEnglish = !isEnglish;
       document.documentElement.lang = isEnglish ? "en" : "ar";
       document.documentElement.dir = isEnglish ? "ltr" : "rtl";
 
       langToggle.textContent = isEnglish ? "العربية" : "English";
-      document.getElementById("appTitle").textContent = isEnglish ? "Hoda" : "حوده";
+      document.getElementById("appTitle").textContent = isEnglish ? "Hoota" : "حووتة";
       document.getElementById("appSubtitle").textContent = isEnglish
-        ? "Banking & Airtime Transfer"
-        : "الخدمات المصرفية وتحويل الرصيد";
-      document.getElementById("lblAccount").textContent = isEnglish
-        ? "Account Number"
-        : "رقم الحساب";
-      document.getElementById("lblPassword").textContent = isEnglish
-        ? "Password"
-        : "كلمة المرور";
-      document.getElementById("btnLogin").textContent = isEnglish ? "Login" : "دخول";
+        ? "Unified Carrier, Banking, Wallets, Gaming & Social Media System"
+        : "المنظومة المتكاملة للاتصال، البنوك، المحافظ، الألعاب والسوشال ميديا";
+      document.getElementById("lblAccount").textContent = isEnglish ? "Account Number / ID" : "رقم الحساب / المعرف";
+      document.getElementById("lblPassword").textContent = isEnglish ? "Password" : "كلمة المرور";
+      document.getElementById("btnLogin").textContent = isEnglish ? "Enter System" : "دخول إلى المنظومة";
       document.getElementById("hintText").textContent = isEnglish
-        ? "Live preview mode active: any account number and password opens the screen."
-        : "وضع العرض المباشر مفعّل: أي رقم حساب وأي كلمة مرور تفتح الواجهة فوراً.";
-      document.getElementById("lblBalance").textContent = isEnglish
-        ? "Available Balance"
-        : "الرصيد المتاح";
+        ? "Direct interactive mode active: any account number and password opens the system."
+        : "وضع التفاعل المباشر مفعّل: أي رقم حساب وأي كلمة مرور تفتح المنظومة فوراً.";
+      document.getElementById("lblBalance").textContent = isEnglish ? "Available Balance" : "الرصيد المتاح";
+      btnQuickDeposit.textContent = isEnglish ? "+ Deposit 50,000" : "+ إيداع 50,000";
+
+      document.getElementById("tabAirtimeBtn").textContent = isEnglish ? "Carrier" : "اتصال وباقات";
+      document.getElementById("tabBankBtn").textContent = isEnglish ? "Banks" : "تحويل بنكي";
+      document.getElementById("tabWalletsBtn").textContent = isEnglish ? "Wallets" : "المحافظ";
+      document.getElementById("tabGamesBtn").textContent = isEnglish ? "Games" : "الألعاب";
+      document.getElementById("tabSocialBtn").textContent = isEnglish ? "Social" : "سوشال ميديا";
+
       document.getElementById("lblSelectCarrier").textContent = isEnglish
-        ? "Select Mobile Network"
-        : "اختر شركة الاتصال لتحويل الرصيد";
+        ? "Select Mobile Network & Service"
+        : "اختر شركة الاتصال وخدمة الرصيد أو الباقات";
       document.getElementById("nameZain").textContent = isEnglish ? "Zain" : "زين";
       document.getElementById("nameSudani").textContent = isEnglish ? "Sudani" : "سوداني";
       document.getElementById("nameMtn").textContent = isEnglish ? "MTN" : "إم تي إن";
-      document.getElementById("lblPhone").textContent = isEnglish
-        ? "Recipient Phone Number"
-        : "رقم الهاتف المستلم";
-      document.getElementById("lblAmount").textContent = isEnglish
-        ? "Credit Amount"
-        : "قيمة الرصيد";
-      btnSendCredit.textContent = isEnglish ? "Send Credit Now" : "إرسال الرصيد الآن";
-      document.getElementById("lblHistory").textContent = isEnglish
-        ? "Transfer History"
-        : "سجل التحويلات";
-      btnLogout.textContent = isEnglish ? "Logout" : "خروج";
+      document.getElementById("lblPhone").textContent = isEnglish ? "Recipient Phone Number" : "رقم الهاتف المستلم";
+      document.getElementById("lblPackageType").textContent = isEnglish ? "Service / Bundle Type" : "نوع الخدمة / الباقة";
+      document.getElementById("lblAmount").textContent = isEnglish ? "Amount" : "قيمة الرصيد / الباقة";
+      btnSendCredit.textContent = isEnglish ? "Execute Carrier Service" : "تنفيذ خدمة الاتصال الآن";
 
-      const acc = accountInput.value.trim() || "1001";
-      activeAccLabel.textContent = isEnglish ? `Account No: ${acc}` : `رقم الحساب: ${acc}`;
-      welcomeUser.textContent = isEnglish ? "Welcome to Hoda" : "مرحباً بك في حوده";
-      applyCarrierTheme();
-    });
-  </script>
-</body>
-</html>
+      document.getElementById("bankBannerTitle").textContent = isEnglish ? "Comprehensive Bank Transfers" : "منظومة التحويلات البنكية الشاملة";
+      document.getElementById("bankBannerTag").textContent = isEnglish ? "Interbank • Internal • SWIFT" : "محلي • داخلي • دولي";
+      document.getElementById("lblTransferType").textContent = isEnglish ? "Bank Transfer Type" : "نوع التحويل البنكي";
+      document.getElementById("lblBankSelect").textContent = isEnglish ? "Select Recipient Bank" : "اختر البنك المستلم";
+      document.getElementById("lblRecipientName").textContent = isEnglish ? "Recipient Name" : "اسم المستفيد";
+      document.getElementById("lblBankAcc").textContent = isEnglish ? "Bank Account / IBAN / SWIFT" : "رقم الحساب البنكي / IBAN / SWIFT";
+      document.getElementById("lblBankAmount").textContent = isEnglish ? "Transfer Amount" : "مبلغ التحويل";
+      btnSendBank.textContent = isEnglish ? "Send Bank Transfer" : "إرسال التحويل البنكي";
+
+      document.getElementById("lblSelectWallet").textContent = isEnglish ? "Select Digital Wallet to Charge" : "اختر المحفظة الإلكترونية لشحن الرصيد";
+      walletBannerTitle.textContent = isEnglish ? `Wallet Top-Up — ${selectedWallet}` : `شحن محفظة — ${selectedWallet}`;
+      document.getElementById("lblWalletId").textContent = isEnglish ? "Wallet ID or Linked Phone" : "رقم المحفظة أو رقم الهاتف المرتبط";
+      document.getElementById("lblWalletRegion").textContent = isEnglish ? "Province / Region" : "المحافظة / المنطقة";
+      document.getElementById("lblWalletAmount").textContent = isEnglish ? "Charge Amount" : "قيمة الشحن";
+      btnTopupWallet.textContent = isEnglish ? "Charge Wallet Now" : "شحن المحفظة الآن";
+
+      document.getElementById("lblSelectGame").textContent = isEnglish ? "Select Game for Top-Up" : "اختر اللعبة لشحن الجواهر أو النقاط أو الشدات";
+      gameBannerTitle.textContent = isEnglish ? `Game Top-Up — ${selectedGame}` : `شحن لعبة — ${selectedGame}`;
+      document.getElementById("lblPlayerId").textContent = isEnglish ? "Player ID / UID" : "معرف اللاعب (Player ID / UID)";
+      document.getElementById("lblGamePack").textContent = isEnglish ? "Select Pack or Amount" : "اختر الباقة أو المبلغ";
